@@ -236,6 +236,7 @@ export default class MermaidFlowPlugin extends Plugin {
 				this.settings.collapsePropertySections,
 				this.settings.autoResizeCanvas,
 				this.settings.panelStyle,
+				this.settings.modalFullscreen,
 			).open();
 		}
 	}

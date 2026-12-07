@@ -591,4 +591,8 @@ export const zhCN: Dictionary = {
 	"Multi-language localization & Simplified Chinese support": "多语言本地化与简体中文支持",
 	"Publish your digital garden to Cloudflare or auto-backup your vault.": "将数字花园发布到 Cloudflare，或自动备份你的 Obsidian 仓库。",
 	"Single-registry i18n architecture and automated translation coverage check for future language additions.": "采用单注册表 i18n 架构与自动化翻译覆盖率检查，方便后续新增更多语言。",
+	"Open popup editor in fullscreen": "默认全屏打开弹窗编辑器",
+	"Start the modal editor expanded to near-full viewport size instead of the compact default window.": "以接近视口全屏的尺寸打开弹窗编辑器，而不是紧凑的默认窗口。",
+	"Enter fullscreen": "进入全屏",
+	"Exit fullscreen": "退出全屏",
 };

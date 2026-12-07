@@ -23,3 +23,4 @@ Instructions and rules for all AI agents and tools working on this codebase.
 - Mobile compatible: strictly no Node.js filesystem (`fs`) or shell (`child_process`) in plugin source code (`src/`).
 - External HTTP APIs used for AI assistance (`requestUrl`), avoiding Node-specific shims.
 - Releases automatically extract title and curated release notes from `CHANGELOG.md` via `scripts/extract-release-notes.cjs`.
+- **No `!important` in CSS**: Do NOT use `!important` in `styles.css` or any CSS rules; use proper selector specificity instead.

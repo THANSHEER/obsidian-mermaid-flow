@@ -5,6 +5,31 @@
 	height: min(800px, 90vh);
 }
 
+.mermaid-flow-modal.is-fullscreen {
+	width: 96vw;
+	max-width: 96vw;
+	height: 94vh;
+	max-height: 94vh;
+}
+
+.mermaid-flow-modal-fullscreen-btn {
+	position: absolute;
+	top: var(--size-4-2);
+	inset-inline-end: 38px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+}
+
+.mermaid-flow-modal-fullscreen-btn:hover {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
 .mermaid-flow-modal .modal-content {
 	padding: 0;
 	margin: 0;
