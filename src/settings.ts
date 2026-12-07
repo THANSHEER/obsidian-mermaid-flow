@@ -24,6 +24,7 @@ export interface MermaidFlowSettings {
 	/** UI language. "auto" follows the Obsidian language. */
 	language: LanguagePreference;
 	openMode: OpenMode;
+	modalFullscreen: boolean;
 	toolbarStyle: ToolbarStyle;
 	panelStyle: PanelStyle;
 	paneOpenMode: PaneOpenMode;
@@ -46,6 +47,7 @@ export interface MermaidFlowSettings {
 export const DEFAULT_SETTINGS: MermaidFlowSettings = {
 	language: "auto",
 	openMode: "modal",
+	modalFullscreen: false,
 	toolbarStyle: "native",
 	panelStyle: "sidebar",
 	paneOpenMode: "split",
@@ -142,6 +144,14 @@ export class MermaidFlowSettingTab extends PluginSettingTab {
 						split: t("Split"),
 						tab: t("New tab"),
 					},
+				},
+			},
+			{
+				name: t("Open popup editor in fullscreen"),
+				desc: t("Start the modal editor expanded to near-full viewport size instead of the compact default window."),
+				control: {
+					type: "toggle",
+					key: "modalFullscreen",
 				},
 			},
 			{

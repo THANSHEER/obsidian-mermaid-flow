@@ -2,6 +2,18 @@
 
 All notable changes to Mermaid Flow are documented here.
 
+## [1.12.0] - 2026-12-07
+
+### Features
+- **Optional Fullscreen Modal Editor**: Added a fullscreen toggle button (`Enter fullscreen` / `Exit fullscreen`) to the popup editor modal header, expanding the editor to near-full viewport size (`96vw × 94vh`) for large monitors (#44)
+- **Open Popup Editor in Fullscreen Setting**: Added an optional toggle in plugin settings (`Open popup editor in fullscreen`) to launch the modal editor expanded by default (#44)
+
+### Maintenance
+- **Localization**: Added Simplified Chinese (`zh-cn`) translations for the new fullscreen modal setting and toggle controls
+- **Dependencies & Tooling**: Aligned ESLint (`^9.39.0`) and Obsidian devDependencies (`~1.12.3`), added `minimatch` / `moment` overrides to resolve npm audit warnings, and approved `esbuild` / `fsevents` install scripts
+
+---
+
 ## [1.11.0] - 2026-11-25
 
 ### Features
