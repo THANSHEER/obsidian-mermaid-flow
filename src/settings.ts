@@ -12,7 +12,7 @@ import {
 import type { LibraryComponent } from "./componentLibrary";
 import type MermaidFlowPlugin from "./main";
 import { AiProviderId, AiSettings, DEFAULT_AI_SETTINGS } from "./ai/types";
-import { openKofi } from "./kofi";
+import { openBuyMeACoffee } from "./buyMeACoffee";
 import { ChangelogModal, WelcomeModal } from "./feedback";
 
 export type OpenMode = "modal" | "pane";
@@ -451,13 +451,13 @@ export class MermaidFlowSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl).setName(t("Support")).setHeading();
 		new Setting(containerEl)
-			.setName(t("Tip on Ko-fi"))
+			.setName(t("Buy me a coffee"))
 			.setDesc(t("If Mermaid Flow helps you, you can support development with a tip."))
 			.addButton((btn) => {
 				btn.setCta();
-				btn.setButtonText(t("Support on Ko-fi"));
+				btn.setButtonText(t("Buy me a coffee"));
 				btn.onClick(() => {
-					openKofi();
+					openBuyMeACoffee();
 				});
 			});
 
@@ -472,9 +472,25 @@ export class MermaidFlowSettingTab extends PluginSettingTab {
 				});
 			})
 			.addButton((btn) => {
+				btn.setButtonText(t("Changelog website"));
+				btn.onClick(() => {
+					activeWindow.open("https://thansheer.github.io/obsidian-mermaid-flow/changelog.html", "_blank");
+				});
+			})
+			.addButton((btn) => {
 				btn.setButtonText(t("View on GitHub"));
 				btn.onClick(() => {
 					activeWindow.open("https://github.com/THANSHEER/obsidian-mermaid-flow/releases", "_blank");
+				});
+			});
+
+		new Setting(containerEl)
+			.setName(t("Report a bug"))
+			.setDesc(t("Found an issue or have a suggestion? Open an issue on GitHub."))
+			.addButton((btn) => {
+				btn.setButtonText(t("Report a bug"));
+				btn.onClick(() => {
+					activeWindow.open("https://github.com/THANSHEER/obsidian-mermaid-flow/issues/new", "_blank");
 				});
 			});
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Changelog — Mermaid Flow</title>
+  <meta name="description" content="Release history and updates for Mermaid Flow." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="Mermaid Flow logo" width="32" height="32" />
+      <span>Mermaid Flow</span>
+      <span class="brand-pill">GPLv3</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Overview</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Release History</span>
+    <h1>Mermaid Flow <em>Changelog</em></h1>
+    <p class="lead">Version history, updates, and release notes for Mermaid Flow.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/THANSHEER/obsidian-mermaid-flow/releases" target="_blank" rel="noopener">View All Releases on GitHub ↗</a>
+      <a class="btn btn-secondary" href="index.html">← Back to Mermaid Flow</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="releases-container" class="card-grid">
+      <article class="card">
+        <h3>GitHub Releases</h3>
+        <p>All tagged versions, binary downloads, and full release notes are published on <a href="https://github.com/THANSHEER/obsidian-mermaid-flow/releases" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">github.com/THANSHEER/obsidian-mermaid-flow/releases ↗</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var container = document.getElementById("releases-container");
+  if (!container || !window.fetch) return;
+  fetch("https://api.github.com/repos/THANSHEER/obsidian-mermaid-flow/releases?per_page=10")
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (releases) {
+      if (!Array.isArray(releases) || releases.length === 0) return;
+      container.innerHTML = releases.filter(function (x) { return !x.draft; }).map(function (rel) {
+        var title = rel.name || rel.tag_name || "Release";
+        var date = rel.published_at ? rel.published_at.slice(0, 10) : "";
+        var body = (rel.body || "").slice(0, 260).replace(/</g, "&lt;");
+        return '<article class="card">' +
+          '<span class="step-num">' + (rel.tag_name || "") + (date ? " · " + date : "") + '</span>' +
+          '<h3><a href="' + rel.html_url + '" target="_blank" rel="noopener">' + title + ' ↗</a></h3>' +
+          '<p>' + (body || "See release notes on GitHub.") + '</p>' +
+          '</article>';
+      }).join("");
+    })
+    .catch(function () {});
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Mermaid Flow</strong> · Obsidian plugin · GPLv3 License
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Overview</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="sitemap.html">Sitemap</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

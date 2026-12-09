@@ -6,7 +6,7 @@ import { t } from "../i18n";
 import { App, Modal } from "obsidian";
 import type MermaidFlowPlugin from "../main";
 import { noteflareLogoSvg, omnichatLogoSvg, renderAppLogo, renderSvgLogo } from "../logo";
-import { openKofi } from "../kofi";
+import { openBuyMeACoffee } from "../buyMeACoffee";
 
 export interface ChangelogItem {
 	version: string;
@@ -40,6 +40,25 @@ const CREATOR_PLUGINS: CreatorPluginItem[] = [
 ];
 
 export const CHANGELOG_DATA: ChangelogItem[] = [
+	{
+		version: "1.12.1",
+		title: "Buy Me a Coffee support, GitHub Issues & Pages",
+		improvements: [
+			"Support banner: replaced Ko-fi with a dedicated Buy Me a Coffee support card in the changelog modal and settings.",
+			"Bug reporting & web changelog: replaced legacy external forms with a Report a bug command and GitHub Issues / GitHub Pages links.",
+		],
+	},
+	{
+		version: "1.12.0",
+		title: "Optional fullscreen modal editor",
+		features: [
+			"Fullscreen toggle: added an Enter/Exit fullscreen button in the popup editor modal header (#44).",
+			"Open in fullscreen setting: added a toggle in settings to launch the popup editor expanded by default (#44).",
+		],
+		improvements: [
+			"Localization & tooling: added Simplified Chinese translations for fullscreen controls and updated project dependencies.",
+		],
+	},
 	{
 		version: "1.11.0",
 		title: "Multi-language localization & Simplified Chinese support",
@@ -186,10 +205,15 @@ export class ChangelogModal extends Modal {
 
 		// Show entries, prioritizing current version
 		for (const item of CHANGELOG_DATA) {
-			const verBlock = changelogBox.createDiv({ cls: "mermaid-flow-changelog-item" });
+			const isCurrent = item.version === this.version;
+			const verBlock = changelogBox.createDiv({
+				cls: isCurrent
+					? "mermaid-flow-changelog-item is-current"
+					: "mermaid-flow-changelog-item",
+			});
 			const verHeader = verBlock.createDiv({ cls: "mermaid-flow-changelog-version" });
 			verHeader.createSpan({ cls: "mermaid-flow-changelog-tag", text: `v${item.version} — ${t(item.title)}` });
-			if (item.version === this.version) {
+			if (isCurrent) {
 				verHeader.createSpan({ cls: "mermaid-flow-changelog-badge", text: t("Current") });
 			}
 
@@ -226,6 +250,26 @@ export class ChangelogModal extends Modal {
 			}
 		}
 
+		const supportBanner = content.createDiv({ cls: "mermaid-flow-support-banner" });
+		const supportCopy = supportBanner.createDiv({ cls: "mermaid-flow-support-copy" });
+		supportCopy.createEl("strong", {
+			cls: "mermaid-flow-support-title",
+			text: t("Support Mermaid Flow"),
+		});
+		supportCopy.createSpan({
+			cls: "mermaid-flow-support-desc",
+			text: t("If Mermaid Flow saves you time, consider buying me a coffee to support ongoing development."),
+		});
+		const bmcBtn = supportBanner.createEl("button", {
+			cls: "mermaid-flow-bmc-btn",
+			attr: { type: "button" },
+		});
+		bmcBtn.createSpan({ cls: "mermaid-flow-bmc-icon", text: "☕" });
+		bmcBtn.createSpan({ text: t("Buy me a coffee") });
+		bmcBtn.addEventListener("click", () => {
+			openBuyMeACoffee();
+		});
+
 		const otherPlugins = content.createDiv({ cls: "mermaid-flow-other-plugins" });
 		otherPlugins.createDiv({
 			cls: "mermaid-flow-other-plugins-title",
@@ -250,16 +294,25 @@ export class ChangelogModal extends Modal {
 			});
 		}
 
-		const footer = content.createDiv({ cls: "mermaid-flow-modal-footer" });
+		const footer = content.createDiv({ cls: "mermaid-flow-modal-footer mermaid-flow-changelog-footer" });
 
-		const kofiBtn = footer.createEl("button", {
-			text: t("Support on Ko-fi"),
+		const footerLinks = footer.createDiv({ cls: "mermaid-flow-modal-footer-links" });
+
+		const bugBtn = footerLinks.createEl("button", {
+			text: t("Report a bug"),
 		});
-		kofiBtn.addEventListener("click", () => {
-			openKofi();
+		bugBtn.addEventListener("click", () => {
+			activeWindow.open("https://github.com/THANSHEER/obsidian-mermaid-flow/issues/new", "_blank");
 		});
 
-		const githubBtn = footer.createEl("button", {
+		const webChangelogBtn = footerLinks.createEl("button", {
+			text: t("Full changelog"),
+		});
+		webChangelogBtn.addEventListener("click", () => {
+			activeWindow.open("https://thansheer.github.io/obsidian-mermaid-flow/changelog.html", "_blank");
+		});
+
+		const githubBtn = footerLinks.createEl("button", {
 			text: t("View on GitHub"),
 		});
 		githubBtn.addEventListener("click", () => {

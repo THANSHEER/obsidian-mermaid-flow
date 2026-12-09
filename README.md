@@ -12,7 +12,7 @@ Build and rearrange diagrams by moving nodes and drawing connections — Mermaid
 [![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=7C3AED&label=Downloads&query=%24%5B%27mermaid-flow%27%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://community.obsidian.md/plugins/mermaid-flow)
 [![GitHub Stars](https://img.shields.io/github/stars/THANSHEER/obsidian-mermaid-flow?style=flat&logo=github&color=blue)](https://github.com/THANSHEER/obsidian-mermaid-flow/stargazers)
 [![Latest Release](https://img.shields.io/github/v/release/THANSHEER/obsidian-mermaid-flow?color=2ea44f&logo=github)](https://github.com/THANSHEER/obsidian-mermaid-flow/releases/latest)
-[![Ko-fi Support](https://img.shields.io/badge/Ko--fi-Support%20Development-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/P0R02009G7)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Development-5F7FFF?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/thanshi26)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 <img src="assets/animated-webp/obsidian-meramaid-create-mermaid-daigram.webp" alt="Building a Mermaid flowchart visually in Obsidian" width="780" />
@@ -162,7 +162,7 @@ The parser and serializer strictly adhere to a **"never drop a line"** design in
 
 If Mermaid Flow saves you time and enhances your Obsidian note-taking experience, consider supporting ongoing development:
 
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Tip%20Jar-FF5E5B?logo=kofi&logoColor=white&style=for-the-badge)](https://ko-fi.com/P0R02009G7)
+<a href="https://www.buymeacoffee.com/thanshi26"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=thanshi26&button_colour=5F7FFF&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" /></a>
 
 ---
 

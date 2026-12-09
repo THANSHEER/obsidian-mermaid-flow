@@ -1,11 +1,11 @@
 {
 	"id": "mermaid-flow",
 	"name": "Mermaid Flow",
-	"version": "1.12.0",
+	"version": "1.12.1",
 	"minAppVersion": "1.7.2",
 	"description": "Create and edit Mermaid flowcharts visually by dragging nodes and drawing connections. No Mermaid syntax required.",
 	"author": "Mohammed Thansheer",
 	"authorUrl": "https://github.com/THANSHEER",
-	"fundingUrl": "https://ko-fi.com/P0R02009G7",
+	"fundingUrl": "https://buymeacoffee.com/thanshi26",
 	"isDesktopOnly": false
 }
