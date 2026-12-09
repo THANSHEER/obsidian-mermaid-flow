@@ -111,7 +111,7 @@ const ASCII_WORD = /^[A-Za-z][A-Za-z'’./+-]{2,}$/;
 const ALLOW = new Set([
 	"Mermaid", "Flow", "Obsidian", "PNG", "SVG", "PDF", "AI", "API", "URL", "Id", "id",
 	"OpenAI", "Ollama", "LM", "Studio", "OpenRouter", "Anthropic", "Claude", "Google",
-	"Gemini", "Ko-fi", "GitHub", "NoteFlare", "OmniChat", "zh-cn", "classDef", "style", "stroke", "fill", "color", "px",
+	"Gemini", "GitHub", "NoteFlare", "OmniChat", "zh-cn", "classDef", "style", "stroke", "fill", "color", "px",
 	"Ctrl", "Cmd", "Shift", "Alt", "Space", "Enter", "Esc", "Escape", "Tab", "Del",
 	"Backspace", "F2", "Key", "Step", "A1", "A2", "B1", "B2", "Yes", "No", "Solarized",
 	"Arial", "Georgia", "Courier", "New", "Trebuchet", "MS", "Verdana",

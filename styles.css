@@ -1586,6 +1586,14 @@
 	border-bottom: 1px dashed var(--background-modifier-border);
 }
 
+.mermaid-flow-changelog-item.is-current {
+	padding: var(--size-4-2) var(--size-4-3);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--interactive-accent);
+	border-radius: var(--radius-m);
+}
+
 .mermaid-flow-changelog-version {
 	display: flex;
 	align-items: center;
@@ -1628,6 +1636,65 @@
 
 .mermaid-flow-changelog-list li {
 	margin-bottom: var(--size-2-2);
+}
+
+.mermaid-flow-support-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-3);
+	flex-wrap: wrap;
+	margin-top: var(--size-4-3);
+	padding: var(--size-4-2) var(--size-4-3);
+	background: rgba(95, 127, 255, 0.1);
+	border: 1px solid rgba(95, 127, 255, 0.35);
+	border-radius: var(--radius-m);
+}
+
+.mermaid-flow-support-copy {
+	flex: 1 1 240px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.mermaid-flow-support-title {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+}
+
+.mermaid-flow-support-desc {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1.4;
+}
+
+.mermaid-flow-bmc-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	background: #5f7fff;
+	color: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: var(--radius-m);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.mermaid-flow-bmc-btn:hover {
+	background: #4b6cf5;
+	transform: translateY(-1px);
+}
+
+.mermaid-flow-bmc-icon {
+	color: #ffdd00;
+	font-size: 1.05em;
+	line-height: 1;
 }
 
 .mermaid-flow-other-plugins {
@@ -1722,11 +1789,23 @@
 
 .mermaid-flow-modal-footer {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: flex-end;
 	gap: var(--size-4-2);
 	margin-top: var(--size-4-3);
 	padding-top: var(--size-4-2);
 	border-top: 1px solid var(--background-modifier-border);
+}
+
+.mermaid-flow-modal-footer.mermaid-flow-changelog-footer {
+	justify-content: space-between;
+}
+
+.mermaid-flow-modal-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
 }
 

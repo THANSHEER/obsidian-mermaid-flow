@@ -118,26 +118,13 @@ export default class MermaidFlowPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: "open-feedback-form",
-			name: t("Send feedback"),
+			id: "report-bug",
+			name: t("Report a bug"),
 			callback: () => {
-				window.open("https://geekstash.dev/mermaid-flow/feedback", "_blank");
-			},
-		});
-
-		this.addCommand({
-			id: "open-feature-request-form",
-			name: t("Request a feature"),
-			callback: () => {
-				window.open("https://geekstash.dev/mermaid-flow/feature-request", "_blank");
-			},
-		});
-
-		this.addCommand({
-			id: "open-uninstall-form",
-			name: t("Send uninstall feedback"),
-			callback: () => {
-				window.open("https://geekstash.dev/mermaid-flow/uninstall", "_blank");
+				activeWindow.open(
+					"https://github.com/THANSHEER/obsidian-mermaid-flow/issues/new",
+					"_blank",
+				);
 			},
 		});
 

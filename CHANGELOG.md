@@ -2,6 +2,18 @@
 
 All notable changes to Mermaid Flow are documented here.
 
+## [1.12.1] - 2026-12-09
+
+### Improvements
+- **Buy Me a Coffee Support**: Replaced Ko-fi funding links and badges with Buy Me a Coffee (`thanshi26`), and added a dedicated Buy Me a Coffee support banner in the post-update changelog modal
+- **GitHub Issues & Pages Links**: Removed legacy `geekstash.dev` feedback/uninstall commands, added a `Report a bug` command and settings link pointing to GitHub Issues, and linked the GitHub Pages changelog website
+- **GitHub Pages Site & Workflow**: Added `site/` static pages (`index.html`, `changelog.html`, `privacy.html`, `sitemap.html`, `sitemap.xml`) with `.github/workflows/pages.yml` for automated deployment
+
+### Maintenance
+- **Dependencies**: Updated semver-compatible packages (`@dagrejs/dagre`, `@types/node`, `@typescript-eslint/*`, `esbuild`, `tslib`, `typescript-eslint`)
+
+---
+
 ## [1.12.0] - 2026-12-07
 
 ### Features

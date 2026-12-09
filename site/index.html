@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mermaid Flow — Obsidian Visual &amp; AI Diagramming</title>
+  <meta name="description" content="Draw Mermaid diagrams via drag-and-drop visual canvas and generate or improve diagrams effortlessly using AI inside Obsidian." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="Mermaid Flow logo" width="32" height="32" />
+      <span>Mermaid Flow</span>
+      <span class="brand-pill">GPLv3</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Obsidian Plugin</span>
+      <h1>Draw &amp; AI-generate <em>Mermaid diagrams.</em></h1>
+      <p class="hero-summary">Draw diagrams on an intuitive visual canvas and generate or refine charts effortlessly with AI directly in your notes.</p>
+      <div class="btn-row">
+        <a href="obsidian://show-plugin?id=mermaid-flow" class="btn btn-primary">Get Mermaid Flow</a>
+        <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener" class="btn btn-secondary">Source Code (GPLv3) ↗</a>
+      </div>
+      <div class="meta-links">
+        <a href="https://github.com/THANSHEER/obsidian-mermaid-flow#installation" target="_blank" rel="noopener">Install guide ↗</a>
+        <a href="changelog.html">Changelog →</a>
+        <a href="privacy.html">Privacy policy →</a>
+        <a href="https://github.com/THANSHEER/obsidian-mermaid-flow/issues/new" target="_blank" rel="noopener">Report a bug ↗</a>
+      </div>
+      <div style="margin-top: 1.25rem;">
+        <a href="https://www.buymeacoffee.com/thanshi26" target="_blank" rel="noopener"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=thanshi26&amp;button_colour=5F7FFF&amp;font_colour=ffffff&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=FFDD00" alt="Buy me a coffee" /></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/create-diagram-poster.webp" aria-label="Mermaid Flow visual diagram creation">
+        <source src="assets/create-diagram.webm" type="video/webm" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Visual canvas and AI diagramming in Obsidian.</h2>
+    </header>
+    <div class="feature-list">
+      <article class="feature-row">
+        <div class="feature-copy">
+          <span class="feature-tag">AI Assistant</span>
+          <h3>Draft &amp; Refine with AI</h3>
+          <p>Describe your workflows, architectures, or sequence logic in plain text to generate Mermaid diagrams, or ask AI to clean up and restructure existing charts.</p>
+          <ul class="feature-points">
+            <li>Natural language to Mermaid</li>
+            <li>Chart restructuring</li>
+            <li>Syntax validation &amp; error repair</li>
+            <li>Flowcharts &amp; sequence diagrams</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <video muted loop playsinline controls preload="none" poster="assets/ai-generator-poster.webp" aria-label="Draft &amp; Refine with AI">
+            <source src="assets/ai-generator.webm" type="video/webm" />
+          </video>
+          <figcaption>AI Assistant — Draft &amp; Refine with AI</figcaption>
+        </figure>
+      </article>
+      <article class="feature-row is-reverse">
+        <div class="feature-copy">
+          <span class="feature-tag">Visual Canvas</span>
+          <h3>Drag &amp; Drop Diagram Creation</h3>
+          <p>Add nodes, link relationships, and arrange diagram layouts on an intuitive visual canvas without manually typing raw code.</p>
+          <ul class="feature-points">
+            <li>Visual node palette</li>
+            <li>Drag &amp; drop link connections</li>
+            <li>Grid snapping &amp; alignment</li>
+            <li>Real-time syntax generation</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <video muted loop playsinline controls preload="none" poster="assets/create-diagram-poster.webp" aria-label="Drag &amp; Drop Diagram Creation">
+            <source src="assets/create-diagram.webm" type="video/webm" />
+          </video>
+          <figcaption>Visual Canvas — Drag &amp; Drop Diagram Creation</figcaption>
+        </figure>
+      </article>
+      <article class="feature-row">
+        <div class="feature-copy">
+          <span class="feature-tag">Live Editor</span>
+          <h3>Bidirectional Canvas &amp; Code Sync</h3>
+          <p>Customize shapes, labels, connectors, and colors with live two-way synchronization between the visual canvas and raw Markdown code blocks.</p>
+          <ul class="feature-points">
+            <li>Live two-way sync</li>
+            <li>Theme &amp; color styling</li>
+            <li>Arrow types &amp; node shapes</li>
+            <li>Subgraphs &amp; grouped nodes</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <video muted loop playsinline controls preload="none" poster="assets/edit-diagram-poster.webp" aria-label="Bidirectional Canvas &amp; Code Sync">
+            <source src="assets/edit-diagram.webm" type="video/webm" />
+          </video>
+          <figcaption>Live Editor — Bidirectional Canvas &amp; Code Sync</figcaption>
+        </figure>
+      </article>
+      <article class="feature-row is-reverse">
+        <div class="feature-copy">
+          <span class="feature-tag">Native Obsidian</span>
+          <h3>Inline Embedded Vault Storage</h3>
+          <p>Open, edit, and preview diagrams directly inside your Obsidian notes using standard .mmd code blocks with complete offline privacy.</p>
+          <ul class="feature-points">
+            <li>Obsidian Live Preview support</li>
+            <li>Stored as standard .mmd blocks</li>
+            <li>No external cloud dependencies</li>
+            <li>Fully offline &amp; private</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <video muted loop playsinline controls preload="none" poster="assets/embedded-editor-poster.webp" aria-label="Inline Embedded Vault Storage">
+            <source src="assets/embedded-editor.webm" type="video/webm" />
+          </video>
+          <figcaption>Native Obsidian — Inline Embedded Vault Storage</figcaption>
+        </figure>
+      </article>
+      <article class="feature-row">
+        <div class="feature-copy">
+          <span class="feature-tag">Commands &amp; Hotkeys</span>
+          <h3>Quick Command Palette Actions</h3>
+          <p>Trigger diagram generation, template insertion, and canvas toggles directly through Obsidian's command palette and custom hotkeys.</p>
+          <ul class="feature-points">
+            <li>Obsidian hotkey bindings</li>
+            <li>Command palette integration</li>
+            <li>Quick search commands</li>
+            <li>Keyboard-first workflow</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <video muted loop playsinline controls preload="none" poster="assets/generator-search-poster.webp" aria-label="Quick Command Palette Actions">
+            <source src="assets/generator-search.webm" type="video/webm" />
+          </video>
+          <figcaption>Commands &amp; Hotkeys — Quick Command Palette Actions</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Text Meets Visuals</span>
+      <h2>Write raw code or <em>drag on canvas.</em></h2>
+      <p>Standard Mermaid code blocks with zero lock-in.</p>
+    </header>
+    <div class="code-box">
+      <pre><code>```mermaid
+flowchart LR
+  Client[Client App] --&gt; Gateway[API Gateway]
+  Gateway --&gt; Cache[(Redis Cache)]
+  Gateway --&gt; Core[Core Service]
+  Core --&gt; Vault[(Local Vault)]
+```</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq-support" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Help &amp; FAQ</span>
+      <h2 id="faq-title">Frequently asked questions &amp; troubleshooting</h2>
+      <p>Common questions and local troubleshooting steps. For <a href="https://github.com/THANSHEER/obsidian-mermaid-flow/issues/new" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">bug reports ↗</a> or source code, visit <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">GitHub ↗</a>.</p>
+    </header>
+    <div class="faq-columns">
+      <div class="faq-group">
+        <h3>Common Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Mermaid Flow?</summary>
+            <p>Mermaid Flow is an Obsidian plugin for drawing Mermaid diagrams on a visual canvas and generating or improving diagrams with AI — all inside your vault.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Mermaid Flow free and open source?</summary>
+            <p>Yes. Mermaid Flow is GPLv3-licensed. You can inspect, fork, and contribute on GitHub.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to write Mermaid syntax by hand?</summary>
+            <p>No. Use the drag-and-drop canvas, the command palette generator, or AI prompts. You can still edit raw .mmd code when you prefer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which diagram types are supported?</summary>
+            <p>Flowcharts, sequence diagrams, state diagrams, and other standard Mermaid diagram types supported by the embedded renderer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I find the changelog?</summary>
+            <p>See the Mermaid Flow changelog page or GitHub Releases at github.com/THANSHEER/obsidian-mermaid-flow.</p>
+          </details>
+        </div>
+      </div>
+      <div class="faq-group">
+        <h3>Troubleshooting</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>A diagram does not render or shows a syntax error.</summary>
+            <p>Open the diagram in the visual editor and check for invalid nodes or connectors. Use 'Fix with AI' or simplify the graph, then save and reload the note preview.</p>
+          </details>
+          <details class="faq-item">
+            <summary>The AI generator returns nothing or invalid Mermaid code.</summary>
+            <p>Verify your API key and model settings in the plugin. Use a short, specific prompt describing nodes and flow.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Canvas edits are not saving back to the note.</summary>
+            <p>Save from the Mermaid Flow editor before closing the tab. Confirm the note is not read-only.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Embedded diagrams look wrong in Live Preview or Reading view.</summary>
+            <p>Ensure the code block uses the mermaid language tag. Reload the note and toggle Live Preview.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mermaid Flow stopped working after an Obsidian update.</summary>
+            <p>Install the latest plugin release from Community plugins or GitHub and reload Obsidian.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Mermaid Flow</strong> · Obsidian plugin · GPLv3 License
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Overview</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="sitemap.html">Sitemap</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/THANSHEER/obsidian-mermaid-flow" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
