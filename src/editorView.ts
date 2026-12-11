@@ -101,9 +101,11 @@ export class MermaidEditorView extends ItemView {
 		}
 
 		this.ui = new DiagramEditorUI(this.app, container, this.model, {
-			saveLabel: t("Save to note"),
+			saveLabel: t("Save & Close"),
 			persist: (m) => this.onSave?.(m),
 			close: () => this.leaf.detach(),
+			closeOnSave: true,
+			showSaveOnly: !this.autoSave,
 			autoSave: this.autoSave,
 			toolbarStyle: this.toolbarStyle,
 			exportFolder: this.exportFolder,

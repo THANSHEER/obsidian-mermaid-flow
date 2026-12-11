@@ -1056,6 +1056,10 @@
 
 /* --- code view error display --- */
 .mermaid-flow-code-error {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
 	padding: 8px 12px;
 	margin-top: 6px;
 	background: var(--color-red-rgb, rgba(255, 100, 100, 0.15));
@@ -1064,6 +1068,14 @@
 	color: var(--color-red, #ff6464);
 	font-size: var(--font-ui-smaller);
 	font-family: var(--font-monospace);
+}
+
+.mermaid-flow-code-repair-btn {
+	margin-left: auto;
+	padding: 2px 8px;
+	font-size: var(--font-ui-smaller);
+	font-family: var(--font-interface);
+	cursor: pointer;
 }
 
 

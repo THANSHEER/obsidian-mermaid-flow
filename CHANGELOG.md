@@ -2,6 +2,20 @@
 
 All notable changes to Mermaid Flow are documented here.
 
+## [1.13.0] - 2026-12-11
+
+### Features
+- **Tab Editor Save & Close Workflow**: Replaced `Save to note` in the tab view with **`Save & Close`** when auto-save is enabled (flushing any pending auto-save timer before closing), and **`Save`** + **`Save & Close`** when auto-save is disabled
+- **Note-to-Diagram AI Generation**: Added **`From active note…`** inside the AI assist menu to generate flowcharts directly from the active Markdown note or text selection
+- **Selection-Scoped AI Actions**: Added **`Expand with AI…`** and **`Simplify with AI`** to the right-click context menu for nodes and subgraphs when AI is configured
+- **AI Syntax Auto-Repair**: Added a contextual **`Fix with AI`** button inside the Code View syntax error banner to repair broken Mermaid syntax in one click
+- **Auto-Layout Shortcut**: Added `Cmd/Ctrl+Shift+L` keyboard shortcut to tidy diagram layout without adding extra toolbar icons
+
+### Maintenance
+- **Localization & Tests**: Added Simplified Chinese (`zh-cn`) translations for all new UI strings and unit tests for the new AI prompt builders and tasks
+
+---
+
 ## [1.12.1] - 2026-12-09
 
 ### Improvements

@@ -42,6 +42,8 @@ export interface ToolbarOps {
 	distributeSelected(dir: DistributeDir): void;
 	discard(): void;
 	save(): void;
+	/** Optional save-without-closing action (shown when auto-save is off in tab view). */
+	saveOnly?(): void;
 	getCanvas(): DiagramCanvas;
 	getMultiCount(): number;
 	getSaveLabel(): string;
@@ -273,6 +275,14 @@ function buildDockedActions(bar: HTMLElement, ops: ToolbarOps): void {
 		attr: { "aria-label": t("Discard changes and close") },
 	});
 	discardBtn.addEventListener("click", () => ops.discard());
+	if (ops.saveOnly) {
+		const saveOnlyBtn = group.createEl("button", {
+			text: t("Save"),
+			cls: "mermaid-flow-tb-btn",
+			attr: { "aria-label": t("Save diagram to note") },
+		});
+		saveOnlyBtn.addEventListener("click", () => ops.saveOnly?.());
+	}
 	const saveBtn = group.createEl("button", {
 		text: ops.getSaveLabel(),
 		cls: "mermaid-flow-tb-btn mod-cta",
