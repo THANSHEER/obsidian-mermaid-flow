@@ -7,7 +7,7 @@
  */
 
 import { t } from "./i18n";
-import { App, FuzzySuggestModal, Menu, Modal, Notice, TFile, loadMermaid, setIcon } from "obsidian";
+import { App, FuzzySuggestModal, MarkdownView, Menu, Modal, Notice, TFile, loadMermaid, setIcon } from "obsidian";
 import type { AlignDir, DistributeDir } from "./alignTools";
 import { alignNodes, distributeNodes } from "./alignTools";
 import { STYLE_PRESETS } from "./presets";
@@ -62,6 +62,8 @@ export interface EditorHost {
 	close: () => void;
 	autoSave?: boolean;
 	closeOnSave?: boolean;
+	/** Show a secondary "Save" button alongside "Save & Close" (e.g. tab view with auto-save off). */
+	showSaveOnly?: boolean;
 	saveLabel?: string;
 	toolbarStyle?: "native" | "floating";
 	panelStyle?: "sidebar" | "floating";
@@ -230,6 +232,16 @@ export class DiagramEditorUI {
 			commit: () => this.commit(),
 			refresh: () => this.refreshPanel(),
 			pushHistory: () => this.pushHistory(),
+			onRepairWithAi: this.host.ai?.service.isConfigured()
+				? async (code, errorMessage) => {
+					const { code: fixed } = await this.host.ai!.service.generateDiagram({
+						kind: "repair",
+						code,
+						errorMessage,
+					});
+					return fixed;
+				}
+				: undefined,
 		});
 		this.codeView.build(this.root);
 
@@ -268,6 +280,7 @@ export class DiagramEditorUI {
 			distributeSelected: (d) => this.distributeSelected(d),
 			discard: () => this.discard(),
 			save: () => this.save(),
+			saveOnly: this.host.showSaveOnly ? () => this.save(false) : undefined,
 			getCanvas: () => this.canvas,
 			getMultiCount: () => this.canvas.getMultiSelection().length,
 			getSaveLabel: () => this.host.saveLabel ?? t("Save"),
@@ -805,9 +818,57 @@ export class DiagramEditorUI {
 			item.setTitle(t("From description…")).setIcon("text-cursor-input").onClick(() => this.openAiModal("text")),
 		);
 		menu.addItem((item) =>
+			item.setTitle(t("From active note…")).setIcon("file-text").onClick(() => {
+				void this.openAiFromActiveNote();
+			}),
+		);
+		menu.addItem((item) =>
 			item.setTitle(t("Improve diagram")).setIcon("wand-2").onClick(() => this.openAiModal("improve")),
 		);
 		menu.showAtMouseEvent(e);
+	}
+
+	private async openAiFromActiveNote(): Promise<void> {
+		const ai = this.host.ai;
+		if (!ai) return;
+		let view = this.app.workspace.getActiveViewOfType(MarkdownView);
+		if (!view) {
+			const mdLeaf = this.app.workspace.getLeavesOfType("markdown")[0];
+			if (mdLeaf?.view instanceof MarkdownView) view = mdLeaf.view;
+		}
+		let noteTitle = "";
+		let noteContent = "";
+		if (view) {
+			noteTitle = view.file?.basename ?? "";
+			const selection = view.editor.getSelection().trim();
+			noteContent = selection || view.editor.getValue();
+		} else {
+			const activeFile = this.app.workspace.getActiveFile();
+			if (activeFile && activeFile.extension === "md") {
+				noteTitle = activeFile.basename;
+				noteContent = await this.app.vault.cachedRead(activeFile);
+			}
+		}
+		if (!noteContent.trim()) {
+			new Notice(t("Open a Markdown note first to generate from it."));
+			return;
+		}
+		new AiGenerateModal(this.app, ai.service, "note", {
+			noteTitle,
+			noteContent,
+			onResult: (code) => this.importMermaidText(code),
+		}).open();
+	}
+
+	private openAiForSelection(targetIds: string[], defaultInstruction: string): void {
+		const ai = this.host.ai;
+		if (!ai) return;
+		new AiGenerateModal(this.app, ai.service, "improve-selection", {
+			currentCode: modelToMermaid(this.model),
+			targetIds,
+			defaultInstruction,
+			onResult: (code) => this.importMermaidText(code),
+		}).open();
 	}
 
 	private openAiModal(
@@ -1093,6 +1154,27 @@ export class DiagramEditorUI {
 				);
 			}
 			menu.addSeparator();
+			if (this.host.ai?.service.isConfigured()) {
+				const multi = this.canvas.getMultiSelection();
+				const targets = multi.length > 1 ? multi : [sel.id];
+				menu.addItem((item) =>
+					item.setTitle(t("Expand with AI…")).setIcon("sparkles").onClick(() =>
+						this.openAiForSelection(
+							targets,
+							t("Expand the selected step(s) into detailed sub-steps"),
+						),
+					),
+				);
+				menu.addItem((item) =>
+					item.setTitle(t("Simplify with AI")).setIcon("minimize-2").onClick(() =>
+						this.openAiForSelection(
+							targets,
+							t("Simplify the selected nodes into fewer, clearer steps"),
+						),
+					),
+				);
+				menu.addSeparator();
+			}
 			menu.addItem((item) => item.setTitle(t("Bring to front")).setIcon("layers").onClick(() => this.bringToFront()));
 			menu.addItem((item) => item.setTitle(t("Send to back")).setIcon("layers").onClick(() => this.sendToBack()));
 			menu.addSeparator();
@@ -1103,6 +1185,27 @@ export class DiagramEditorUI {
 			menu.addItem((item) => item.setTitle(t("Delete edge")).setIcon("trash-2").onClick(() => this.deleteSelected()));
 		} else {
 			menu.addItem((item) => item.setTitle(t("Ungroup")).setIcon("ungroup").onClick(() => this.ungroupSelected()));
+			if (this.host.ai?.service.isConfigured()) {
+				const grp = this.model.groups.find((g) => g.id === sel.id);
+				const targets = grp ? [grp.id, ...grp.nodeIds] : [sel.id];
+				menu.addSeparator();
+				menu.addItem((item) =>
+					item.setTitle(t("Expand with AI…")).setIcon("sparkles").onClick(() =>
+						this.openAiForSelection(
+							targets,
+							t("Expand this subgraph with more detailed steps"),
+						),
+					),
+				);
+				menu.addItem((item) =>
+					item.setTitle(t("Simplify with AI")).setIcon("minimize-2").onClick(() =>
+						this.openAiForSelection(
+							targets,
+							t("Simplify this subgraph into fewer, clearer steps"),
+						),
+					),
+				);
+			}
 		}
 		menu.showAtMouseEvent(e);
 	}
@@ -1111,7 +1214,8 @@ export class DiagramEditorUI {
 
 	private discard(): void { this.host.close(); }
 
-	private save(): void {
+	private save(closeAfter = Boolean(this.host.closeOnSave)): void {
+		window.clearTimeout(this.autoSaveTimer);
 		this.host.persist(this.model);
 		// Best-effort validation with the real Mermaid parser — never blocks the
 		// save, and a loader failure (e.g. test environment) is silently ignored.
@@ -1124,7 +1228,7 @@ export class DiagramEditorUI {
 				}),
 			)
 			.catch(() => { /* mermaid unavailable — validation is best-effort */ });
-		if (this.host.closeOnSave) this.host.close();
+		if (closeAfter) this.host.close();
 		else new Notice(t("Diagram saved to note."));
 	}
 
@@ -1156,9 +1260,17 @@ export class DiagramEditorUI {
 			if (mod && !inInput && (e.key === "c" || e.key === "C")) { e.preventDefault(); this.copySelected(); return; }
 			if (mod && !inInput && (e.key === "v" || e.key === "V")) { e.preventDefault(); this.pasteFromKeyboard(); return; }
 
-			// Duplicate / group
+			// Duplicate / group / auto-layout
 			if (mod && !inInput && (e.key === "d" || e.key === "D")) { e.preventDefault(); this.duplicateSelected(); return; }
 			if (mod && !inInput && (e.key === "g" || e.key === "G")) { e.preventDefault(); this.addSubgraph(); return; }
+			if (mod && e.shiftKey && !inInput && (e.key === "l" || e.key === "L")) {
+				e.preventDefault();
+				if (this.guardLocked()) return;
+				autoLayout(this.model);
+				this.canvas.render();
+				this.commit();
+				return;
+			}
 
 			// Delete
 			if (!inInput && (e.key === "Delete" || e.key === "Backspace")) { e.preventDefault(); this.deleteSelected(); return; }

@@ -16,6 +16,7 @@ export interface CodeViewOps {
 	commit: () => void;
 	refresh: () => void;
 	pushHistory: () => void;
+	onRepairWithAi?: (code: string, errorMsg: string) => Promise<string>;
 }
 
 export class CodeView {
@@ -134,8 +135,35 @@ export class CodeView {
 			const icon = this.errorEl.createSpan({ cls: "mermaid-flow-error-icon" });
 			setIcon(icon, "alert-triangle");
 			this.errorEl.createSpan({ text: t(" Syntax Error: {msg}", { msg }) });
+			if (this.ops.onRepairWithAi) {
+				const repairBtn = this.errorEl.createEl("button", {
+					text: t("Fix with AI"),
+					cls: "mermaid-flow-code-repair-btn",
+					attr: { type: "button" },
+				});
+				repairBtn.addEventListener("click", () => {
+					void this.repairWithAi(repairBtn, msg);
+				});
+			}
 			this.errorEl.show();
 			if (!isAuto) new Notice(t("Invalid Mermaid code. Check the error below."));
+		}
+	}
+
+	private async repairWithAi(btn: HTMLButtonElement, errorMsg: string): Promise<void> {
+		if (!this.ops.onRepairWithAi) return;
+		btn.setAttribute("disabled", "true");
+		btn.setText(t("Fixing…"));
+		try {
+			const fixed = await this.ops.onRepairWithAi(this.area.value, errorMsg);
+			this.area.value = fixed;
+			this.applyCode();
+			new Notice(t("Code repaired with AI."));
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : t("AI repair failed.");
+			new Notice(msg);
+			btn.removeAttribute("disabled");
+			btn.setText(t("Fix with AI"));
 		}
 	}
 }

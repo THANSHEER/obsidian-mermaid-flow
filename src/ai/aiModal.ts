@@ -12,13 +12,20 @@ import { t } from "../i18n";
 import { App, Modal, Notice, Setting, setIcon } from "obsidian";
 import { AiService } from "./service";
 
-export type AiModalMode = "image" | "text" | "improve";
+export type AiModalMode = "image" | "text" | "improve" | "note" | "improve-selection";
 
 export interface AiModalOptions {
-	/** Existing diagram code (improve mode). */
+	/** Existing diagram code (improve / improve-selection mode). */
 	currentCode?: string;
 	/** Pre-filled image, e.g. from a canvas drop (image mode). */
 	initialImage?: { base64: string; mime: string };
+	/** Note title and content (note mode). */
+	noteTitle?: string;
+	noteContent?: string;
+	/** Selected node/subgraph IDs (improve-selection mode). */
+	targetIds?: string[];
+	/** Pre-filled instruction text. */
+	defaultInstruction?: string;
 	onResult: (code: string) => void;
 }
 
@@ -26,6 +33,8 @@ const TITLES: Record<AiModalMode, string> = {
 	image: "Generate diagram from image",
 	text: "Generate diagram from description",
 	improve: "Improve diagram with AI",
+	note: "Generate diagram from note",
+	"improve-selection": "Update selection with AI",
 };
 
 const ACCEPTED_MIMES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -68,6 +77,8 @@ export class AiGenerateModal extends Modal {
 		if (this.mode === "image") this.buildImageInputs(content);
 		if (this.mode === "text") this.buildTextInputs(content);
 		if (this.mode === "improve") this.buildImproveInputs(content);
+		if (this.mode === "note") this.buildNoteInputs(content);
+		if (this.mode === "improve-selection") this.buildSelectionImproveInputs(content);
 
 		this.errorEl = content.createEl("p", { cls: "mermaid-flow-ai-error" });
 		this.errorEl.hide();
@@ -174,6 +185,44 @@ export class AiGenerateModal extends Modal {
 			});
 	}
 
+	private buildNoteInputs(content: HTMLElement): void {
+		const title = this.opts.noteTitle?.trim();
+		content.createEl("p", {
+			cls: "setting-item-description",
+			text: title
+				? t("Generate a flowchart from “{title}”.", { title })
+				: t("Generate a flowchart from the active note."),
+		});
+		const preview = (this.opts.noteContent ?? "").trim();
+		const details = content.createEl("details", { cls: "mermaid-flow-ai-code-preview" });
+		details.createEl("summary", { text: t("Source note content") });
+		details.createEl("pre", { text: preview.slice(0, 1200) + (preview.length > 1200 ? "\n…" : "") });
+
+		new Setting(content)
+			.setName(t("Instructions (optional)"))
+			.addText((text) => {
+				text.setPlaceholder(t("e.g. focus on the error handling steps"));
+				if (this.opts.defaultInstruction) text.setValue(this.opts.defaultInstruction);
+				this.hintInput = text.inputEl;
+			});
+	}
+
+	private buildSelectionImproveInputs(content: HTMLElement): void {
+		const targets = (this.opts.targetIds ?? []).join(", ");
+		content.createEl("p", {
+			cls: "setting-item-description",
+			text: t("AI will update only the selected item(s): {targets}.", { targets }),
+		});
+		new Setting(content)
+			.setName(t("Instructions"))
+			.addText((text) => {
+				text.setPlaceholder(t("e.g. expand into 3 sub-steps"));
+				if (this.opts.defaultInstruction) text.setValue(this.opts.defaultInstruction);
+				this.hintInput = text.inputEl;
+			});
+		this.hintInput?.focus();
+	}
+
 	// --- image handling ---------------------------------------------------------
 
 	private loadImageFile(file: File): void {
@@ -257,6 +306,26 @@ export class AiGenerateModal extends Modal {
 			}
 			case "improve":
 				return { kind: "improve", code: this.opts.currentCode ?? "", instruction: hint };
+			case "note": {
+				const noteContent = this.opts.noteContent?.trim() ?? "";
+				if (!noteContent) {
+					this.showError(t("No note content available."));
+					return null;
+				}
+				return {
+					kind: "note",
+					noteTitle: this.opts.noteTitle ?? "",
+					content: noteContent,
+					instruction: hint,
+				};
+			}
+			case "improve-selection":
+				return {
+					kind: "improve-selection",
+					code: this.opts.currentCode ?? "",
+					targetIds: this.opts.targetIds ?? [],
+					instruction: hint,
+				};
 		}
 	}
 

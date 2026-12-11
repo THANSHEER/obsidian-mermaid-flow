@@ -35,6 +35,59 @@ export function buildImprovePrompt(code: string, instruction: string): string {
 	);
 }
 
+/** Strip YAML frontmatter and existing Mermaid fenced blocks from note text. */
+export function prepareNoteExcerpt(markdown: string, maxChars = 6000): string {
+	let text = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+	text = text.replace(/```mermaid\r?\n[\s\S]*?```/gi, "");
+	text = text.trim();
+	if (text.length > maxChars) {
+		text = text.slice(0, maxChars).trim() + "\n…";
+	}
+	return text;
+}
+
+export function buildNotePrompt(
+	noteTitle: string,
+	content: string,
+	instruction = "",
+): string {
+	const excerpt = prepareNoteExcerpt(content);
+	const extra = instruction.trim();
+	return (
+		`Convert the following Obsidian note${noteTitle ? ` ("${noteTitle}")` : ""} ` +
+		"into a clear, well-structured Mermaid flowchart capturing the key steps, " +
+		"decisions, and relationships." +
+		(extra ? `\n\nAdditional instructions: ${extra}` : "") +
+		`\n\n${excerpt}`
+	);
+}
+
+export function buildSelectionImprovePrompt(
+	fullCode: string,
+	targetIds: string[],
+	instruction: string,
+): string {
+	const targets = targetIds.join(", ");
+	const extra = instruction.trim();
+	return (
+		`Update ONLY the part of the Mermaid flowchart involving node(s)/subgraph(s): ${targets}. ` +
+		"Keep all other nodes, edges, subgraphs, and every line starting with %% " +
+		"intact unless connections to the updated nodes need adjustment." +
+		(extra ? `\n\nRequested change: ${extra}` : "") +
+		`\n\n${fullCode.trim()}`
+	);
+}
+
+export function buildRepairPrompt(brokenCode: string, errorMessage: string): string {
+	return (
+		"Fix the syntax error in the Mermaid flowchart below so it parses cleanly. " +
+		"Preserve all intended nodes, edges, labels, subgraphs, and any lines starting with %%. " +
+		"Respond with ONLY the repaired Mermaid flowchart." +
+		(errorMessage.trim() ? `\n\nParser error: ${errorMessage.trim()}` : "") +
+		`\n\n${brokenCode.trim()}`
+	);
+}
+
 const FENCE_OPEN_RE = /^\s*(`{3,}|~{3,})\s*(?:mermaid)?\s*$/i;
 const FLOWCHART_START_RE = /^\s*(flowchart|graph)\s/i;
 

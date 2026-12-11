@@ -16,6 +16,9 @@ import {
 	SYSTEM_PROMPT,
 	buildImagePrompt,
 	buildImprovePrompt,
+	buildNotePrompt,
+	buildRepairPrompt,
+	buildSelectionImprovePrompt,
 	buildTextPrompt,
 	extractMermaid,
 } from "./prompts";
@@ -24,7 +27,10 @@ import { AiProvider } from "./types";
 export type AiTask =
 	| { kind: "image"; imageBase64: string; imageMime: string; hint: string }
 	| { kind: "text"; description: string }
-	| { kind: "improve"; code: string; instruction: string };
+	| { kind: "improve"; code: string; instruction: string }
+	| { kind: "note"; noteTitle: string; content: string; instruction: string }
+	| { kind: "improve-selection"; code: string; targetIds: string[]; instruction: string }
+	| { kind: "repair"; code: string; errorMessage: string };
 
 export class AiService {
 	constructor(private getSettings: () => MermaidFlowSettings) {}
@@ -74,6 +80,21 @@ export class AiService {
 				return { prompt: buildTextPrompt(task.description), system: SYSTEM_PROMPT };
 			case "improve":
 				return { prompt: buildImprovePrompt(task.code, task.instruction), system: SYSTEM_PROMPT };
+			case "note":
+				return {
+					prompt: buildNotePrompt(task.noteTitle, task.content, task.instruction),
+					system: SYSTEM_PROMPT,
+				};
+			case "improve-selection":
+				return {
+					prompt: buildSelectionImprovePrompt(task.code, task.targetIds, task.instruction),
+					system: SYSTEM_PROMPT,
+				};
+			case "repair":
+				return {
+					prompt: buildRepairPrompt(task.code, task.errorMessage),
+					system: SYSTEM_PROMPT,
+				};
 		}
 	}
 

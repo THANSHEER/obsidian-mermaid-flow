@@ -22,7 +22,11 @@ import {
 	SYSTEM_PROMPT,
 	buildImagePrompt,
 	buildImprovePrompt,
+	buildNotePrompt,
+	buildRepairPrompt,
+	buildSelectionImprovePrompt,
 	buildTextPrompt,
+	prepareNoteExcerpt,
 	extractMermaid,
 } from '../src/ai/prompts';
 import {
@@ -215,5 +219,63 @@ describe('AiService.generateDiagram', () => {
 		expect(svc.isConfigured()).toBe(false); // anthropic with empty key
 		const withKey = new AiService(settings);
 		expect(withKey.isConfigured()).toBe(true);
+	});
+
+	it('handles note, improve-selection, and repair tasks', async () => {
+		requestUrlMock.mockResolvedValue({
+			status: 200,
+			json: { content: [{ type: 'text', text: FLOW }] },
+		});
+		const svc = new AiService(settings);
+
+		const noteRes = await svc.generateDiagram({
+			kind: 'note',
+			noteTitle: 'Auth',
+			content: '---\ntags: [auth]\n---\nStep 1 -> Step 2\n```mermaid\nflowchart TB\nA-->B\n```',
+			instruction: 'keep it brief',
+		});
+		expect(noteRes.code).toBe(FLOW);
+
+		const selRes = await svc.generateDiagram({
+			kind: 'improve-selection',
+			code: FLOW,
+			targetIds: ['A'],
+			instruction: 'expand A',
+		});
+		expect(selRes.code).toBe(FLOW);
+
+		const repairRes = await svc.generateDiagram({
+			kind: 'repair',
+			code: 'flowchart TB\nA -->',
+			errorMessage: 'Unexpected EOF',
+		});
+		expect(repairRes.code).toBe(FLOW);
+	});
+});
+
+describe('new prompt builders', () => {
+	it('prepareNoteExcerpt strips frontmatter and mermaid fences', () => {
+		const md = '---\ntitle: Test\n---\nHello world\n```mermaid\nflowchart LR\nA-->B\n```\nDone.';
+		expect(prepareNoteExcerpt(md)).toBe('Hello world\n\nDone.');
+	});
+
+	it('buildNotePrompt includes title, excerpt and instruction', () => {
+		const p = buildNotePrompt('My Note', 'Body text', 'LR');
+		expect(p).toContain('My Note');
+		expect(p).toContain('Body text');
+		expect(p).toContain('LR');
+	});
+
+	it('buildSelectionImprovePrompt targets specific IDs and preserves %% lines', () => {
+		const p = buildSelectionImprovePrompt('flowchart TB\nA-->B', ['A', 'B'], 'simplify');
+		expect(p).toContain('A, B');
+		expect(p).toContain('%%');
+		expect(p).toContain('simplify');
+	});
+
+	it('buildRepairPrompt includes error message and broken code', () => {
+		const p = buildRepairPrompt('flowchart TB\nA-->', 'Parse error');
+		expect(p).toContain('Parse error');
+		expect(p).toContain('flowchart TB\nA-->');
 	});
 });
