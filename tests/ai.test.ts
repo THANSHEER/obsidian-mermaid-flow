@@ -3,20 +3,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // The AI modules import value bindings from "obsidian"; stub them so the
 // modules can be imported outside the Obsidian runtime.
 const requestUrlMock = vi.fn();
-vi.mock('obsidian', () => ({
-	App: class {},
-	PluginSettingTab: class {},
-	Setting: class {},
-	Platform: { isDesktopApp: true },
-	Modal: class {
-		app: unknown;
-		constructor(app: unknown) { this.app = app; }
-		open() {}
-		close() {}
-	},
-	Notice: class {},
-	requestUrl: (...args: unknown[]) => requestUrlMock(...args),
-}));
+vi.mock('obsidian', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('obsidian')>();
+	return {
+		...actual,
+		requestUrl: (...args: unknown[]) => requestUrlMock(...args),
+	};
+});
 
 import {
 	SYSTEM_PROMPT,

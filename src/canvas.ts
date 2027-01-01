@@ -126,8 +126,6 @@ export interface CanvasCallbacks {
 	onMultiChange?: () => void;
 	/** Called when a node, group, edge endpoint, or handle drag starts/stops. */
 	onDragStateChange?: (isDragging: boolean) => void;
-	/** Shape dragged from palette and dropped at SVG coordinates. */
-	onDrop?: (shape: string, svgX: number, svgY: number) => void;
 	/** A .mmd file was dropped onto the canvas — raw Mermaid text. */
 	onImportFile?: (text: string) => void;
 	/** An image file was dropped onto the canvas (AI image-to-diagram). */
@@ -196,8 +194,6 @@ export class DiagramCanvas {
 	// Pointer tracking for multi-touch gestures (pinch-to-zoom and two-finger pan)
 	private pointerState: {
 		activePointers: Map<number, {
-			startX: number;
-			startY: number;
 			currentX: number;
 			currentY: number;
 			pointerType: string;
@@ -260,7 +256,6 @@ export class DiagramCanvas {
 	private editingNodeId: string | null = null;
 	private editingEdgeId: string | null = null;
 	private labelEditor: SVGForeignObjectElement | null = null;
-	private labelInput: HTMLTextAreaElement | null = null;
 
 	// external drop callback (registered by toolbar)
 	private dropCallback: ((shape: string, svgX: number, svgY: number) => void) | null = null;
@@ -1362,7 +1357,7 @@ export class DiagramCanvas {
 	private styleEdgeLine(line: SVGPathElement, kind: EdgeKind): void {
 		line.removeAttribute("stroke-dasharray");
 		line.removeAttribute("marker-start");
-		line.classList.remove("is-thick", "is-open", "is-invisible");
+		line.classList.remove("is-thick", "is-invisible");
 		const arrow = "url(#mermaid-flow-arrow)";
 		switch (kind) {
 			case "dotted":
@@ -1374,7 +1369,6 @@ export class DiagramCanvas {
 				line.setAttribute("marker-end", arrow);
 				break;
 			case "open":
-				line.classList.add("is-open");
 				line.removeAttribute("marker-end");
 				break;
 			case "bidirectional":
@@ -1802,7 +1796,6 @@ export class DiagramCanvas {
 		fo.appendChild(input);
 		this.overlayLayer.appendChild(fo);
 		this.labelEditor = fo;
-		this.labelInput = input;
 
 		let done = false;
 		const finish = (save: boolean) => {
@@ -1852,7 +1845,6 @@ export class DiagramCanvas {
 			this.labelEditor.remove();
 			this.labelEditor = null;
 		}
-		this.labelInput = null;
 	}
 
 	private onDrop(e: DragEvent): void {
@@ -1884,7 +1876,7 @@ export class DiagramCanvas {
 		const scaleY = svgRect.height ? vbH / svgRect.height : 1;
 		const svgX = this.vbX + (e.clientX - svgRect.left) * scaleX;
 		const svgY = this.vbY + (e.clientY - svgRect.top) * scaleY;
-		(this.dropCallback ?? this.callbacks.onDrop)?.(shape, svgX, svgY);
+		this.dropCallback?.(shape, svgX, svgY);
 	}
 
 	private onAnchorDown(e: PointerEvent, id: string): void {
@@ -2468,8 +2460,6 @@ export class DiagramCanvas {
 	/** Register a pointer and track its position. */
 	private registerPointer(e: PointerEvent): void {
 		this.pointerState.activePointers.set(e.pointerId, {
-			startX: e.clientX,
-			startY: e.clientY,
 			currentX: e.clientX,
 			currentY: e.clientY,
 			pointerType: e.pointerType,
@@ -2477,7 +2467,7 @@ export class DiagramCanvas {
 	}
 
 	/** Get all active touch pointers (excludes mouse/pen). */
-	private getTouchPointers(): Array<{ id: number; data: { startX: number; startY: number; currentX: number; currentY: number; pointerType: string } }> {
+	private getTouchPointers(): Array<{ id: number; data: { currentX: number; currentY: number; pointerType: string } }> {
 		const result = [];
 		for (const [id, data] of this.pointerState.activePointers) {
 			if (data.pointerType === 'touch') {
@@ -2515,7 +2505,7 @@ export class DiagramCanvas {
 	 * Handle the start of a two-finger gesture (pinch-to-zoom and pan).
 	 * Resolves conflicts with ongoing drag operations.
 	 */
-	private handleTwoFingerGestureStart(pointers: Array<{ id: number; data: { startX: number; startY: number; currentX: number; currentY: number; pointerType: string } }>): void {
+	private handleTwoFingerGestureStart(pointers: Array<{ id: number; data: { currentX: number; currentY: number; pointerType: string } }>): void {
 		// Scenario A: drag hasn't started yet → cancel and restore node position
 		if (this.dragId && !this.dragStarted && this.dragStartPosition) {
 			const node = this.model.nodes.find((n) => n.id === this.dragId);
@@ -2571,7 +2561,7 @@ export class DiagramCanvas {
 	 * Handle movement during a two-finger gesture.
 	 * Applies pan first (two-finger drag), then zoom around midpoint.
 	 */
-	private handleTwoFingerGestureMove(pointers: Array<{ id: number; data: { startX: number; startY: number; currentX: number; currentY: number; pointerType: string } }>): void {
+	private handleTwoFingerGestureMove(pointers: Array<{ id: number; data: { currentX: number; currentY: number; pointerType: string } }>): void {
 		if (!this.pointerState.gesturePointerIds || this.pointerState.gestureStartDistance === null) return;
 
 		const [p0, p1] = pointers;

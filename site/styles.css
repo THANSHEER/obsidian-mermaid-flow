@@ -366,55 +366,7 @@ h1 em, h2 em {
   font-size: 0.94rem;
 }
 
-.browser-card {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1rem 1.2rem;
-  transition: border-color 150ms ease, transform 150ms ease;
-}
-
-.browser-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.browser-card img {
-  width: 28px;
-  height: 28px;
-}
-
-.browser-card strong {
-  display: block;
-  font-size: 0.98rem;
-}
-
-.browser-card span {
-  font-size: 0.82rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
 /* Steps / Workflow */
-.steps-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.2rem;
-}
-
-.steps-grid li {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.35rem;
-}
-
 .step-num {
   display: inline-block;
   font-family: var(--font-mono);
@@ -422,18 +374,6 @@ h1 em, h2 em {
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 0.4rem;
-}
-
-.steps-grid strong {
-  display: block;
-  font-size: 1.08rem;
-  margin-bottom: 0.35rem;
-}
-
-.steps-grid p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 0.92rem;
 }
 
 /* Terminal / Code */
@@ -450,39 +390,6 @@ h1 em, h2 em {
 
 .code-box pre {
   margin: 0;
-}
-
-.cmd-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-}
-
-.cmd-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.15rem 1.25rem;
-}
-
-.cmd-card .cmd-label {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-mute);
-  margin-bottom: 0.4rem;
-}
-
-.cmd-card code {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  background: var(--surface-2);
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  overflow-x: auto;
 }
 
 /* FAQ Accordion using native details/summary */

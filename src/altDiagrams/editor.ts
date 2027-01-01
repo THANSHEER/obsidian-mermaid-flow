@@ -4,6 +4,7 @@ import { t } from "../i18n";
  */
 
 import { App, Modal, Notice, setIcon } from "obsidian";
+import { promptText } from "../promptModal";
 import {
 	addErEntity,
 	parseEr,
@@ -26,7 +27,10 @@ import {
 	ErModel,
 	MindmapModel,
 	MindmapNode,
+	SequenceArrow,
+	SequenceMessage,
 	SequenceModel,
+	SequenceParticipant,
 } from "./types";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -125,10 +129,16 @@ export class AltDiagramModal extends Modal {
 	private buildToolbar(bar: HTMLElement): void {
 		if (this.kind === "sequence") {
 			this.toolBtn(bar, "plus", "Add participant", () => {
-				const id = activeWindow.prompt(t("Participant id"), `P${(this.model as SequenceModel).participants.length + 1}`);
-				if (!id) return;
-				addSequenceParticipant(this.model as SequenceModel, id.trim());
-				this.refresh();
+				const m = this.model as SequenceModel;
+				void promptText(this.app, {
+					title: t("Participant id"),
+					defaultValue: `P${m.participants.length + 1}`,
+				}).then((id) => {
+					const trimmed = id?.trim();
+					if (!trimmed) return;
+					addSequenceParticipant(m, trimmed);
+					this.refresh();
+				});
 			});
 			this.toolBtn(bar, "arrow-right", "Add message", () => {
 				const m = this.model as SequenceModel;
@@ -136,26 +146,36 @@ export class AltDiagramModal extends Modal {
 					new Notice(t("Add at least two participants first."));
 					return;
 				}
-				const from = m.participants[0]!.id;
-				const to = m.participants[1]!.id;
-				const text = activeWindow.prompt(t("Message text"), t("message")) ?? t("message");
-				addSequenceMessage(m, { from, to, text, arrow: "->>" });
-				this.refresh();
+				new SequenceMessageModal(this.app, m.participants, (msg) => {
+					addSequenceMessage(m, msg);
+					this.refresh();
+				}).open();
 			});
 		} else if (this.kind === "mindmap") {
 			this.toolBtn(bar, "plus", "Add child to root", () => {
-				const label = activeWindow.prompt(t("Node label"), t("Idea"));
-				if (!label) return;
-				addMindmapChild((this.model as MindmapModel).root, label.trim());
-				this.refresh();
+				void promptText(this.app, {
+					title: t("Node label"),
+					defaultValue: t("Idea"),
+				}).then((label) => {
+					const trimmed = label?.trim();
+					if (!trimmed) return;
+					addMindmapChild((this.model as MindmapModel).root, trimmed);
+					this.refresh();
+				});
 			});
 		} else {
 			this.toolBtn(bar, "plus", "Add entity", () => {
-				const id = activeWindow.prompt(t("Entity name"), `Entity${(this.model as ErModel).entities.length + 1}`);
-				if (!id) return;
-				const e = addErEntity(this.model as ErModel, id.trim().replace(/\s+/g, "_"));
-				e.attributes.push({ type: "string", name: "id", pk: true });
-				this.refresh();
+				const m = this.model as ErModel;
+				void promptText(this.app, {
+					title: t("Entity name"),
+					defaultValue: `Entity${m.entities.length + 1}`,
+				}).then((id) => {
+					const trimmed = id?.trim();
+					if (!trimmed) return;
+					const e = addErEntity(m, trimmed.replace(/\s+/g, "_"));
+					e.attributes.push({ type: "string", name: "id", pk: true });
+					this.refresh();
+				});
 			});
 		}
 	}
@@ -292,10 +312,15 @@ export class AltDiagramModal extends Modal {
 				attr: { title: t("Add child") },
 			});
 			add.addEventListener("click", () => {
-				const label = activeWindow.prompt(t("Child label"), t("Idea"));
-				if (!label) return;
-				addMindmapChild(node, label.trim());
-				this.refresh();
+				void promptText(this.app, {
+					title: t("Child label"),
+					defaultValue: t("Idea"),
+				}).then((label) => {
+					const trimmed = label?.trim();
+					if (!trimmed) return;
+					addMindmapChild(node, trimmed);
+					this.refresh();
+				});
 			});
 			for (const c of node.children) walk(c, depth + 1);
 		};
@@ -369,10 +394,15 @@ export class AltDiagramModal extends Modal {
 				text: t("+ attr"),
 			});
 			addAttr.addEventListener("click", () => {
-				const name = activeWindow.prompt(t("Attribute name"), "field");
-				if (!name) return;
-				e.attributes.push({ type: "string", name: name.trim() });
-				this.refresh();
+				void promptText(this.app, {
+					title: t("Attribute name"),
+					defaultValue: "field",
+				}).then((name) => {
+					const trimmed = name?.trim();
+					if (!trimmed) return;
+					e.attributes.push({ type: "string", name: trimmed });
+					this.refresh();
+				});
 			});
 		}
 		this.listHost.createEl("h4", { text: t("Relations") });
@@ -463,5 +493,99 @@ export class AltDiagramModal extends Modal {
 		}
 
 		this.canvasHost.appendChild(svg);
+	}
+}
+
+const SEQUENCE_ARROWS: readonly SequenceArrow[] = [
+	"->>",
+	"-->>",
+	"->",
+	"-->",
+	"-x",
+	"--x",
+	"-)",
+	"--)",
+];
+
+export class SequenceMessageModal extends Modal {
+	private participants: SequenceParticipant[];
+	private onSubmit: (msg: SequenceMessage) => void;
+
+	constructor(
+		app: App,
+		participants: SequenceParticipant[],
+		onSubmit: (msg: SequenceMessage) => void,
+	) {
+		super(app);
+		this.participants = participants;
+		this.onSubmit = onSubmit;
+	}
+
+	onOpen(): void {
+		this.modalEl.addClass("mermaid-flow-prompt-modal");
+		this.titleEl.setText(t("Add message"));
+
+		const form = this.contentEl.createDiv({ cls: "mermaid-flow-prompt-form" });
+
+		const makeSelect = (label: string, options: string[], selectedIndex: number) => {
+			const row = form.createDiv({ cls: "mermaid-flow-prompt-field" });
+			row.createEl("label", { text: label });
+			const select = row.createEl("select", { cls: "dropdown" });
+			options.forEach((opt, idx) => {
+				const option = select.createEl("option", { value: opt, text: opt });
+				if (idx === selectedIndex) option.selected = true;
+			});
+			return select;
+		};
+
+		const participantIds = this.participants.map((p) => p.id);
+		const fromSel = makeSelect(t("From"), participantIds, 0);
+		const toSel = makeSelect(
+			t("To"),
+			participantIds,
+			participantIds.length > 1 ? 1 : 0,
+		);
+		const arrowSel = makeSelect(t("Arrow"), [...SEQUENCE_ARROWS], 0);
+
+		const textRow = form.createDiv({ cls: "mermaid-flow-prompt-field" });
+		textRow.createEl("label", { text: t("Message text") });
+		const textInput = textRow.createEl("input", {
+			type: "text",
+			cls: "mermaid-flow-input mermaid-flow-prompt-input",
+			value: t("message"),
+		});
+
+		const submit = () => {
+			this.onSubmit({
+				from: fromSel.value,
+				to: toSel.value,
+				arrow: arrowSel.value as SequenceArrow,
+				text: textInput.value.trim() || t("message"),
+			});
+			this.close();
+		};
+
+		textInput.addEventListener("keydown", (e) => {
+			if (e.key === "Enter") {
+				e.preventDefault();
+				submit();
+			}
+		});
+
+		const footer = this.contentEl.createDiv({ cls: "mermaid-flow-footer" });
+		const cancel = footer.createEl("button", { text: t("Cancel") });
+		cancel.addEventListener("click", () => this.close());
+		const add = footer.createEl("button", {
+			text: t("Add"),
+			cls: "mod-cta",
+		});
+		add.addEventListener("click", submit);
+
+		textInput.focus();
+		textInput.select();
+	}
+
+	onClose(): void {
+		this.contentEl.empty();
 	}
 }

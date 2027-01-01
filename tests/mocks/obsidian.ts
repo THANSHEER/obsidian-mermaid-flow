@@ -91,13 +91,6 @@ export class Notice {
 	constructor(public message: string) {}
 }
 
-export const Platform = {
-	isDesktopApp: true,
-	isDesktop: true,
-	isMobile: false,
-	isMacOS: true,
-};
-
 export const requestUrl = async () => ({ status: 200, json: async () => ({}) });
 export const setIcon = () => {};
 

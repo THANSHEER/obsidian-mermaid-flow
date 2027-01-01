@@ -102,17 +102,17 @@
 	height: 28px;
 }
 
-.mermaid-flow-zoom-label,
-.is-tablet button.mermaid-flow-zoom-label {
-	min-width: 48px;
-	padding: 6px 4px !important;
-	text-align: center;
-	font-variant-numeric: tabular-nums;
+.mermaid-flow-icon-btn {
+	background: var(--interactive-normal);
+	color: var(--text-normal);
 }
 
-.mermaid-flow-icon-btn,
-.is-tablet button.mermaid-flow-icon-btn,
-.is-mobile button.mermaid-flow-icon-btn {
+.mermaid-flow-editor button.mermaid-flow-icon-btn.clickable-icon,
+.mermaid-flow-alt-editor button.mermaid-flow-icon-btn.clickable-icon,
+.is-tablet .mermaid-flow-editor button.mermaid-flow-icon-btn.clickable-icon,
+.is-tablet .mermaid-flow-alt-editor button.mermaid-flow-icon-btn.clickable-icon,
+.is-mobile .mermaid-flow-editor button.mermaid-flow-icon-btn.clickable-icon,
+.is-mobile .mermaid-flow-alt-editor button.mermaid-flow-icon-btn.clickable-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -120,11 +120,9 @@
 	height: 30px;
 	min-width: 30px;
 	min-height: 30px;
-	padding: 0 !important;
+	padding: 0;
 	border-radius: var(--radius-s);
 	cursor: pointer;
-	background: var(--interactive-normal);
-	color: var(--text-normal);
 	box-sizing: border-box;
 	flex-shrink: 0;
 }
@@ -150,17 +148,29 @@
 	pointer-events: none;
 }
 
-.mermaid-flow-tb-btn,
-.is-tablet button.mermaid-flow-tb-btn,
-.is-mobile button.mermaid-flow-tb-btn {
-	padding: 6px 12px !important;
+.mermaid-flow-tb-btn {
+	background: var(--interactive-normal);
+	color: var(--text-normal);
+}
+
+.mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn,
+.is-tablet .mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn,
+.is-mobile .mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn {
+	padding: 6px 12px;
 	font-size: var(--font-ui-small);
 	border-radius: var(--radius-s);
 	cursor: pointer;
-	background: var(--interactive-normal);
-	color: var(--text-normal);
 	border: none;
 	box-sizing: border-box;
+}
+
+.mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn.mermaid-flow-zoom-label,
+.is-tablet .mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn.mermaid-flow-zoom-label,
+.is-mobile .mermaid-flow-editor .mermaid-flow-toolbar button.mermaid-flow-tb-btn.mermaid-flow-zoom-label {
+	min-width: 48px;
+	padding: 6px 4px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
 }
 
 .mermaid-flow-tb-btn:hover {
@@ -229,15 +239,20 @@
 	margin-bottom: 6px;
 }
 
-.mermaid-flow-chip,
-.is-tablet button.mermaid-flow-chip,
-.is-mobile button.mermaid-flow-chip {
-	padding: 3px 9px !important;
+.mermaid-flow-chip {
+	background: var(--interactive-normal);
+	border-color: var(--background-modifier-border);
+}
+
+.mermaid-flow-editor .mermaid-flow-panel button.mermaid-flow-chip,
+.is-tablet .mermaid-flow-editor .mermaid-flow-panel button.mermaid-flow-chip,
+.is-mobile .mermaid-flow-editor .mermaid-flow-panel button.mermaid-flow-chip {
+	padding: 3px 9px;
 	box-sizing: border-box;
 	font-size: var(--font-ui-smaller);
 	border-radius: var(--radius-s);
-	border: 1px solid var(--background-modifier-border);
-	background: var(--interactive-normal);
+	border-width: 1px;
+	border-style: solid;
 	cursor: pointer;
 }
 
@@ -325,20 +340,25 @@
 	gap: 6px;
 }
 
-.mermaid-flow-shape-btn,
-.is-tablet button.mermaid-flow-shape-btn,
-.is-mobile button.mermaid-flow-shape-btn {
+.mermaid-flow-shape-btn {
+	background: var(--interactive-normal);
+	border-color: var(--background-modifier-border);
+}
+
+.mermaid-flow-editor .mermaid-flow-palette-grid button.mermaid-flow-shape-btn.clickable-icon,
+.is-tablet .mermaid-flow-editor .mermaid-flow-palette-grid button.mermaid-flow-shape-btn.clickable-icon,
+.is-mobile .mermaid-flow-editor .mermaid-flow-palette-grid button.mermaid-flow-shape-btn.clickable-icon {
 	width: 44px;
 	height: 32px;
 	min-width: 44px;
 	min-height: 32px;
-	padding: 3px !important;
+	padding: 3px;
 	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	background: var(--interactive-normal);
-	border: 1px solid var(--background-modifier-border);
+	border-width: 1px;
+	border-style: solid;
 	border-radius: var(--radius-s);
 	cursor: pointer;
 	flex-shrink: 0;
@@ -377,24 +397,27 @@
 	position: relative;
 }
 
-.mermaid-flow-panel-collapse,
-.is-tablet button.mermaid-flow-panel-collapse,
-.is-mobile button.mermaid-flow-panel-collapse {
+.mermaid-flow-panel-collapse {
+	display: inline-flex;
+	background: var(--background-secondary);
+	color: var(--text-muted);
+}
+
+.mermaid-flow-editor .mermaid-flow-body button.mermaid-flow-panel-collapse.clickable-icon,
+.is-tablet .mermaid-flow-editor .mermaid-flow-body button.mermaid-flow-panel-collapse.clickable-icon,
+.is-mobile .mermaid-flow-editor .mermaid-flow-body button.mermaid-flow-panel-collapse.clickable-icon {
 	flex: 0 0 auto;
 	align-self: stretch;
 	width: 22px;
 	min-width: 22px;
-	padding: 0 !important;
+	padding: 0;
 	margin: 0;
 	border-top: none;
 	border-bottom: none;
 	border-left: 1px solid var(--background-modifier-border);
 	border-right: 1px solid var(--background-modifier-border);
 	border-radius: 0;
-	background: var(--background-secondary);
-	color: var(--text-muted);
 	cursor: pointer;
-	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
@@ -1505,8 +1528,18 @@
 }
 
 .modal.mermaid-flow-changelog-modal {
-	width: min(580px, 94vw);
-	max-height: min(720px, 90vh);
+	width: min(620px, 94vw);
+	max-height: min(760px, 90vh);
+	display: flex;
+	flex-direction: column;
+}
+
+.modal.mermaid-flow-changelog-modal .modal-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
 }
 
 .mermaid-flow-modal-header {
@@ -1515,6 +1548,22 @@
 	align-items: center;
 	text-align: center;
 	margin-bottom: var(--size-4-3);
+	flex-shrink: 0;
+}
+
+.mermaid-flow-modal-header.mermaid-flow-changelog-header {
+	flex-direction: row;
+	align-items: center;
+	text-align: left;
+	gap: var(--size-4-3);
+}
+
+.mermaid-flow-changelog-header .mermaid-flow-app-logo {
+	margin-bottom: 0;
+}
+
+.mermaid-flow-changelog-header-text {
+	min-width: 0;
 }
 
 .mermaid-flow-app-logo {
@@ -1583,9 +1632,11 @@
 }
 
 .mermaid-flow-changelog-content {
-	max-height: min(340px, 45vh);
+	flex: 1 1 auto;
+	min-height: 150px;
+	max-height: min(320px, 40vh);
 	overflow-y: auto;
-	margin: var(--size-4-2) 0;
+	margin: 0;
 	padding: var(--size-4-3);
 	background: var(--background-secondary);
 	border: 1px solid var(--background-modifier-border);
@@ -1656,15 +1707,29 @@
 	justify-content: space-between;
 	gap: var(--size-4-3);
 	flex-wrap: wrap;
+	flex-shrink: 0;
 	margin-top: var(--size-4-3);
 	padding: var(--size-4-2) var(--size-4-3);
-	background: rgba(95, 127, 255, 0.1);
-	border: 1px solid rgba(95, 127, 255, 0.35);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--interactive-accent);
 	border-radius: var(--radius-m);
 }
 
+.mermaid-flow-support-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-hover);
+	color: var(--interactive-accent);
+	flex-shrink: 0;
+}
+
 .mermaid-flow-support-copy {
-	flex: 1 1 240px;
+	flex: 1 1 220px;
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -1686,31 +1751,18 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 6px 14px;
-	background: #5f7fff;
-	color: #ffffff;
-	border: 1px solid rgba(0, 0, 0, 0.2);
-	border-radius: var(--radius-m);
-	font-size: var(--font-ui-small);
-	font-weight: var(--font-semibold);
-	cursor: pointer;
 	flex-shrink: 0;
-	transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.mermaid-flow-bmc-btn:hover {
-	background: #4b6cf5;
-	transform: translateY(-1px);
+	cursor: pointer;
 }
 
 .mermaid-flow-bmc-icon {
-	color: #ffdd00;
-	font-size: 1.05em;
-	line-height: 1;
+	display: inline-flex;
+	align-items: center;
 }
 
 .mermaid-flow-other-plugins {
 	margin-top: var(--size-4-3);
+	flex-shrink: 0;
 }
 
 .mermaid-flow-other-plugins-title {
@@ -1819,5 +1871,33 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--size-4-2);
+}
+
+/* --- prompt modal --- */
+.mermaid-flow-prompt-modal .modal-content {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mermaid-flow-prompt-input {
+	width: 100%;
+}
+
+.mermaid-flow-prompt-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mermaid-flow-prompt-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mermaid-flow-prompt-field label {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
 }
 

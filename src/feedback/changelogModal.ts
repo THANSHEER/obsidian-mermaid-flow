@@ -3,7 +3,7 @@ import { t } from "../i18n";
  * Changelog modal displayed after a plugin update or opened via command/settings.
  */
 
-import { App, Modal } from "obsidian";
+import { App, Modal, setIcon } from "obsidian";
 import type MermaidFlowPlugin from "../main";
 import { noteflareLogoSvg, omnichatLogoSvg, renderAppLogo, renderSvgLogo } from "../logo";
 import { openBuyMeACoffee } from "../buyMeACoffee";
@@ -40,6 +40,27 @@ const CREATOR_PLUGINS: CreatorPluginItem[] = [
 ];
 
 export const CHANGELOG_DATA: ChangelogItem[] = [
+	{
+		version: "1.13.1",
+		title: "Electron modal prompts, Obsidian-native changelog UI & cleanup",
+		fixes: [
+			"Replaced unsupported window.prompt calls with native Obsidian modals across Sequence, Mindmap, ER, and Flowchart component editors.",
+		],
+		improvements: [
+			"Redesigned the post-update changelog modal to match Obsidian's native UI with a persistent Buy me a coffee support banner.",
+			"Removed all CSS !important rules and cleaned up provably dead/legacy code.",
+		],
+	},
+	{
+		version: "1.13.0",
+		title: "AI note-to-diagram, syntax repair & tab save workflow",
+		features: [
+			"Tab editor Save & Close workflow with automatic pending-save flushing.",
+			"Generate flowcharts directly from the active Markdown note or selection with AI.",
+			"Expand or simplify selected nodes and subgraphs via the right-click AI menu, plus one-click Fix with AI in Code View.",
+			"Auto-layout keyboard shortcut (Cmd/Ctrl+Shift+L).",
+		],
+	},
 	{
 		version: "1.12.1",
 		title: "Buy Me a Coffee support, GitHub Issues & Pages",
@@ -165,18 +186,16 @@ export const CHANGELOG_DATA: ChangelogItem[] = [
 ];
 
 export class ChangelogModal extends Modal {
-	private plugin: MermaidFlowPlugin;
 	private version: string;
 	private previousVersion?: string;
 
 	constructor(
 		app: App,
-		plugin: MermaidFlowPlugin,
+		_plugin: MermaidFlowPlugin,
 		version: string,
 		previousVersion?: string,
 	) {
 		super(app);
-		this.plugin = plugin;
 		this.version = version;
 		this.previousVersion = previousVersion;
 	}
@@ -186,15 +205,16 @@ export class ChangelogModal extends Modal {
 		const content = this.contentEl;
 		content.empty();
 
-		const header = content.createDiv({ cls: "mermaid-flow-modal-header" });
-		renderAppLogo(header, 64);
+		const header = content.createDiv({ cls: "mermaid-flow-modal-header mermaid-flow-changelog-header" });
+		renderAppLogo(header, 48);
 
-		header.createEl("h2", {
+		const headerText = header.createDiv({ cls: "mermaid-flow-changelog-header-text" });
+		headerText.createEl("h2", {
 			cls: "mermaid-flow-modal-title",
 			text: t("What's new in Mermaid Flow v{version}", { version: this.version }),
 		});
 
-		header.createEl("p", {
+		headerText.createEl("p", {
 			cls: "mermaid-flow-modal-desc",
 			text: this.previousVersion
 				? t("Mermaid Flow updated from v{from} to v{to}. Here’s what changed:", { from: this.previousVersion, to: this.version })
@@ -251,6 +271,8 @@ export class ChangelogModal extends Modal {
 		}
 
 		const supportBanner = content.createDiv({ cls: "mermaid-flow-support-banner" });
+		const supportIcon = supportBanner.createSpan({ cls: "mermaid-flow-support-icon" });
+		setIcon(supportIcon, "coffee");
 		const supportCopy = supportBanner.createDiv({ cls: "mermaid-flow-support-copy" });
 		supportCopy.createEl("strong", {
 			cls: "mermaid-flow-support-title",
@@ -261,10 +283,11 @@ export class ChangelogModal extends Modal {
 			text: t("If Mermaid Flow saves you time, consider buying me a coffee to support ongoing development."),
 		});
 		const bmcBtn = supportBanner.createEl("button", {
-			cls: "mermaid-flow-bmc-btn",
+			cls: "mod-cta mermaid-flow-bmc-btn",
 			attr: { type: "button" },
 		});
-		bmcBtn.createSpan({ cls: "mermaid-flow-bmc-icon", text: "☕" });
+		const bmcIcon = bmcBtn.createSpan({ cls: "mermaid-flow-bmc-icon" });
+		setIcon(bmcIcon, "coffee");
 		bmcBtn.createSpan({ text: t("Buy me a coffee") });
 		bmcBtn.addEventListener("click", () => {
 			openBuyMeACoffee();
