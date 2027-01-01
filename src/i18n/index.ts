@@ -75,10 +75,6 @@ export function setLocale(value: LanguagePreference): void {
 	cachedLocale = null;
 }
 
-export function getLocalePreference(): LanguagePreference {
-	return preference;
-}
-
 /**
  * Translate a UI string. Falls back to the English source when the active
  * locale has no entry, which keeps untranslated strings usable.

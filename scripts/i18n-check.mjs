@@ -20,7 +20,6 @@ const ALLOW = new Set([
 	"Courier New",
 	"Trebuchet MS",
 	"Verdana",
-	"matplotlib",
 	"mermaid flow",
 	"×",
 	"+",

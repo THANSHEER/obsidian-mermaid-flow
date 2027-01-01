@@ -8,6 +8,7 @@
 
 import { t } from "./i18n";
 import { App, FuzzySuggestModal, MarkdownView, Menu, Modal, Notice, TFile, loadMermaid, setIcon } from "obsidian";
+import { promptText } from "./promptModal";
 import type { AlignDir, DistributeDir } from "./alignTools";
 import { alignNodes, distributeNodes } from "./alignTools";
 import { STYLE_PRESETS } from "./presets";
@@ -1048,7 +1049,11 @@ export class DiagramEditorUI {
 			new Notice(t("Select one or more nodes to save as a component."));
 			return;
 		}
-		const name = activeWindow.prompt(t("Component name"), t("Component {count}", { count: members.length }));
+		const name = await promptText(this.app, {
+			title: t("Component name"),
+			defaultValue: t("Component {count}", { count: members.length }),
+			confirmLabel: t("Save"),
+		});
 		if (name === null) return;
 		const comp = componentFromSelection(this.model, members, name);
 		if (!comp) {

@@ -2,6 +2,17 @@
 
 All notable changes to Mermaid Flow are documented here.
 
+## [1.13.1] - 2027-01-01
+
+### Fixes
+- **Electron Modal Prompts**: Replaced all `window.prompt` calls (which are unsupported in Electron) in the Sequence, Mindmap, ER, and Flowchart Component Library editors with native Obsidian `Modal` dialogs (`TextPromptModal` and `SequenceMessageModal`)
+
+### Improvements
+- **Obsidian-Native Post-Update Changelog UI**: Redesigned the post-update changelog modal with Obsidian theme tokens, a scrollable changelog region, and a persistent **Buy me a coffee** support banner and button
+- **CSS & Dead Code Cleanup**: Removed all `!important` declarations from `styles.css` using proper selector specificity, and removed provably unused dead/legacy code and orphaned i18n entries while preserving active backward compatibility
+
+---
+
 ## [1.13.0] - 2026-12-11
 
 ### Features
